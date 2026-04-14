@@ -1,16 +1,21 @@
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
-import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import React, { useContext } from "react";
+import { Context } from "../store/appContext";
+import CardContact from "../components/ContactCard";
+import { Link } from "react-router-dom";
 
 export const Home = () => {
+    const { store } = useContext(Context);
 
-  const {store, dispatch} =useGlobalReducer()
-
-	return (
-		<div className="text-center mt-5">
-			<h1>Hello Rigo!!</h1>
-			<p>
-				<img src={rigoImageUrl} />
-			</p>
-		</div>
-	);
-}; 
+    return (
+        <div className="container mt-5">
+            <div className="d-flex justify-content-end mb-4">
+                <Link to="/add" className="btn btn-success">Agregar Contacto</Link>
+            </div>
+            <ul className="list-group">
+                {store.listContacts && store.listContacts.map((contact) => (
+                    <CardContact key={contact.id} contact={contact} />
+                ))}
+            </ul>
+        </div>
+    );
+};
