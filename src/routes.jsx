@@ -15,6 +15,9 @@ export const router = createBrowserRouter(
         
         {/* Ruta para agregar */}
         <Route path="add" element={<AddContact />} />
+        
+        {/* Ruta para editar */}
+        <Route path="editContact/:id" element={<AddContact />} />
       
       </Route>
     )

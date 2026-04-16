@@ -37,7 +37,7 @@ const getState = ({ getStore, getActions, setStore }) => {
 
          
             createContact: (payload) => {
-                fetch("https://playground.4geeks.com/contact/agendas/4geeks-user/contacts", {
+                return fetch("https://playground.4geeks.com/contact/agendas/4geeks-user/contacts", {
                     method: "POST",
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload),
@@ -66,7 +66,7 @@ const getState = ({ getStore, getActions, setStore }) => {
             },
 
             editContact: (id, contact) => {
-                fetch(`https://playground.4geeks.com/contact/agendas/4geeks-user/contacts/${id}`, {
+                return fetch(`https://playground.4geeks.com/contact/agendas/4geeks-user/contacts/${id}`, {
                     method: "PUT",
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(contact)
@@ -76,12 +76,7 @@ const getState = ({ getStore, getActions, setStore }) => {
                 })
                 .then((data) => {
                     if (data) {
-                        const store = getStore();
-                        const updatedList = store.listContacts.map(item => {
-                            if (item.id === id) return data;
-                            return item;
-                        });
-                        setStore({ listContacts: updatedList });
+                        getActions().getInfoContacts();
                     }
                 })
                 .catch((error) => console.log(error));
